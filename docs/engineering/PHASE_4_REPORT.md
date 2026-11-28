@@ -57,3 +57,8 @@ just added (200/200 rounds locally).
 Scope of the risk: it needs a threaded server (Flask's development server, as in CI). The Docker image
 starts gunicorn with one synchronous worker, which handles one request at a time, so the race could not
 happen there unless the start command is overridden. The fix is still required before adding threads.
+
+Update: threads were added later (`b2ceda8`). The image now runs gunicorn with one `gthread` worker and
+`WEB_THREADS` threads (default 4, [`backend/Dockerfile`](../../backend/Dockerfile)), so production is a
+threaded server too. The side cache and `test_shared_catalog_thread_safety.py` are what keep this race out
+of production; neither may be removed.
