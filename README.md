@@ -2,7 +2,7 @@
 
 <img src="web/public/icon-192.png" alt="Libris logo" width="84" />
 
-# Libris
+# Libris — AI Recall Questions & Spaced Review for Readers
 
 **Read it once. Remember it for good.**
 
@@ -20,17 +20,33 @@ A reading companion that turns what you highlight into questions, and asks them 
 
 </div>
 
+> **Project:** Libris, a full-stack product with AI features
+> **Developer:** [Akif Keklik](https://github.com/akifkeklik)
+> **Live demo:** https://libris-pink.vercel.app
+> **Repo:** https://github.com/akifkeklik/libris
+
+Libris is a **reading companion** built with **Next.js** and **Flask** on **Supabase**. You save a takeaway from a book in your own words, or import the highlights you already have, and **Gemini** turns each one into a **recall question**. Cards come back on a **spaced-repetition schedule** (1 → 3 → 7 → 14 → 30 days), with an optional daily reminder. An **Ask AI** assistant answers questions about books using only the real catalogue (**pgvector** retrieval plus Gemini), and falls back to plain catalogue results instead of making things up.
+
+---
+
+## At a glance
+
+- Capture: **save a takeaway** or **import** Kindle, Readwise and Goodreads files
+- Recall: **one AI question per takeaway**; your own words are the answer
+- Review: **five fixed stages** by default, **FSRS** behind a feature flag
+- Discovery: **about 6,400 books**, similar-book suggestions, **grounded Ask AI**
+- Privacy: **row-level security** per reader, full export, self-service deletion
+- Quality: **1,290+ backend tests, ~290 web unit tests, 89 browser tests** on every pull request
+
+---
+
 ## Why
 
 Most of what we read is gone within weeks. Flashcard apps fix that, but only if you write every card by hand. Libris makes reviewing a by-product of reading: save one idea in your own words, or import the highlights you already have, and the questions take care of themselves.
 
-## How it works
-
 | 1. Capture | 2. Recall | 3. Return |
 |---|---|---|
 | Save a takeaway from a book page, or import Kindle, Readwise and Goodreads files. | Gemini turns each takeaway into one question; your own words are the answer. | Cards come back on a spaced schedule, with a daily reminder at your hour. |
-
-## A closer look
 
 <table>
 <tr>
@@ -51,17 +67,52 @@ Most of what we read is gone within weeks. Flashcard apps fix that, but only if 
 <sub>One responsive web app, installable as a PWA. Screenshots show the real app running locally with demo data; Frankenstein and Moby-Dick quotes are public domain.</sub>
 </div>
 
-## Features
+---
 
-| | |
+## Tech stack
+
+| Area | Technologies |
 |---|---|
-| **Recall questions** | One AI question per takeaway, with a fallback that never blocks saving. Model calls are capped per request. |
-| **Spaced repetition** | Fixed 1/3/7/14/30-day stages by default; [FSRS](https://github.com/open-spaced-repetition/py-fsrs) with a target-recall setting behind a feature flag. |
-| **Imports** | Kindle (8 label languages), Readwise, Goodreads; source-independent de-duplication, conservative book matching, PWA share target. |
-| **Reminders** | Daily e-mail or Web Push, idempotent per reader and day, one-click unsubscribe. |
-| **Discovery** | About 6,400 books, TF-IDF similar books, and an Ask AI assistant grounded in the catalogue (pgvector + Gemini). |
-| **Your data** | Full export, Anki `.apkg` export, self-service account deletion. |
-| **Accessible and multilingual** | Six languages, keyboard-first controls, nine colour themes in light and dark, every combination checked for WCAG AA contrast. |
+| Web | Next.js 16, React 19, TypeScript, Tailwind CSS 4 |
+| Backend | Python 3.12, Flask 3, scikit-learn, pandas |
+| Data | Supabase Auth, PostgreSQL 16, row-level security, pgvector |
+| AI | Google Gemini over REST, py-fsrs |
+| Delivery | Vercel, Render, GitHub Actions, Docker |
+
+---
+
+## Core features
+
+### 1) Recall questions
+- Each takeaway gets **one AI-written question** that the takeaway itself answers, in the same language as the note.
+- The note is passed to the model strictly as content, never as instructions.
+- Model calls are capped per request. When the AI budget is spent, the note **waits for a real question** instead of getting a generic placeholder card, and saving never fails because of the model.
+
+### 2) Spaced repetition
+- Default policy: **fixed stages of 1, 3, 7, 14 and 30 days**.
+- [FSRS](https://github.com/open-spaced-repetition/py-fsrs) with a target-recall setting is available behind `FSRS_ENABLED`.
+
+### 3) Imports
+- **Kindle** (clippings in 8 label languages), **Readwise** and **Goodreads** files, and a PWA share target.
+- Source-independent de-duplication and conservative book matching.
+- Imported highlights wait in an **approval queue**; nothing becomes a card until you approve it.
+
+### 4) Reminders
+- A daily **e-mail or Web Push** at your own hour, in your time zone, with quiet days.
+- **Idempotent per reader and day** (at most one a day) and one-click unsubscribe.
+
+### 5) Discovery and Ask AI
+- About **6,400 books**, search and **TF-IDF similar books**.
+- **Ask AI** answers from the catalogue only (pgvector + Gemini). See the pipeline below.
+
+### 6) Your data
+- Full data export, **Anki `.apkg` export** and self-service account deletion.
+
+### 7) Accessible and multilingual
+- **Six languages**, keyboard-first controls.
+- **Nine colour themes** in light and dark; every combination is checked for **WCAG AA** contrast.
+
+---
 
 ## Architecture
 
@@ -83,45 +134,96 @@ flowchart LR
 
 Dependencies point inwards: use cases know ports, never Supabase or Gemini. That is why the whole app also runs offline with in-memory adapters, which is how the screenshots and signed-in browser checks are produced.
 
-| Area | Technologies |
-|---|---|
-| Web | Next.js 16, React 19, TypeScript, Tailwind CSS 4 |
-| Backend | Python 3.12, Flask 3, scikit-learn, pandas |
-| Data | Supabase Auth, PostgreSQL 16, row-level security, pgvector |
-| AI | Google Gemini over REST, py-fsrs |
-| Delivery | Vercel, Render, GitHub Actions, Docker |
+### Main components
+- **`web/`**: the Next.js app. Server actions call the API with the reader's JWT.
+- **`backend/routes/`**: the HTTP layer; validates input and hands over to use cases.
+- **`backend/application/use_cases/`**: notes, review scheduling (`learning_outcomes.py`, `fsrs_scheduling.py`), imports, reminders, Ask AI (`ai_rag.py`), export and account deletion.
+- **`backend/domain/`**: entities and ports (interfaces) the use cases depend on.
+- **`backend/infrastructure/`**: adapters for Supabase, Gemini and in-memory test doubles.
+- **`backend/scripts/`**: ordered SQL migrations `00`–`21`, applied deliberately.
 
-### Decisions worth reading
+---
+
+## How it works, step by step
+
+### A) Saving a takeaway
+1. The reader writes a note on a book page. The API checks the book, the note type (`personal_note`, `key_takeaway` or `question`) and the length (max 5,000 characters).
+2. The note is stored under the reader's own row-level-security policy.
+3. **Takeaways and questions** get a first review scheduled **one day later**; personal notes do not become cards.
+4. Gemini writes the recall question. If the model is unavailable or the budget is spent, the note keeps waiting for a real question.
+
+### B) Reviewing a card
+The reader answers in their head, reveals the answer and taps **Remembered** or **Struggled**:
+
+| Current stage | Remembered → | Struggled → |
+|---|---|---|
+| 1 (1 day) | stage 2, in 3 days | stage 1, in 1 day |
+| 2 (3 days) | stage 3, in 7 days | stage 1, in 1 day |
+| 3 (7 days) | stage 4, in 14 days | stage 2, in 3 days |
+| 4 (14 days) | stage 5, in 30 days | stage 3, in 7 days |
+| 5 (30 days) | stays at 5, in 30 days | stage 3, in 7 days |
+
+A struggle steps a card back, never all the way to zero from the top stages. The schedule is deterministic and unit-tested.
+
+### C) Ask AI (retrieval-augmented generation)
+1. The question is cleaned: delimiter-like tags and control characters are neutralised so a prompt cannot break out of its slot.
+2. Explicit limits such as "under 300 pages" or "after 2000" become **hard filters**, not hints.
+3. The question is embedded and the **five closest books** are fetched with pgvector.
+4. If vector search is down, lexical or TF-IDF retrieval takes over; a popularity list is used only for unconstrained questions and is labelled as a fallback.
+5. Gemini answers **only from the retrieved books**. If the answer cites a book outside that context, or the model fails, a **grounded fallback** lists the matching catalogue records instead.
+
+---
+
+## Decisions worth reading
 
 - **Isolation in the database.** Reader tables use row-level security, checked by SQL tests that act as two different readers. Where a direct `DATABASE_URL` is configured, notes and interactions rely on query filters instead; the [database audit](docs/engineering/RENDER_DATABASE_SECURITY_AUDIT.md) covers that trade-off.
 - **A reminder worker that can do almost nothing.** It gets only the readers due right now (address, count, first question), push devices and a send log; it cannot read notes, cards or the preferences table.
 - **No generic filler cards.** When the AI budget is spent, notes wait for a real question instead of getting a permanent placeholder.
 - **A "flaky" test that was a real bug.** On a threaded server, two simultaneous chats could corrupt a shared data frame and take recommendations down. The [story and the fix](docs/engineering/PHASE_4_REPORT.md).
 
-## Quality
+---
 
-More than 1,290 backend tests, almost 290 web unit tests and 89 browser tests run on every pull request, together with linting, dependency audits, Docker builds and every migration applied to a throwaway PostgreSQL.
+## Setup and running
 
+### Requirements
+- Python 3.12
+- Node.js 22
+- A Supabase project (Auth + PostgreSQL with pgvector)
+- Optional: a Gemini API key (without one, AI features use their fallbacks)
+
+### Clone
+```bash
+git clone https://github.com/akifkeklik/libris.git
+cd libris
+```
+
+### Configure
+- Copy `backend/.env.example` to `.env` in the repo root and fill it in.
+- Copy `web/.env.example` to `web/.env.local` and fill it in.
+- Apply the migrations in `backend/scripts/` in order; see [docs/supabase_setup.md](docs/supabase_setup.md).
+
+### Run
+```bash
+# Backend
+python -m venv .venv && source .venv/bin/activate   # Windows: .venv\Scripts\Activate.ps1
+pip install -r backend/requirements-test.txt
+python -m backend.app                               # http://localhost:5000
+
+# Web
+cd web && npm ci && npm run dev                     # http://localhost:3000
+```
+
+On Windows, `scripts/launch_dev.ps1` starts both. Full guide: [docs/setup.md](docs/setup.md).
+
+### Test
 ```bash
 ruff check backend/ && PYTHONPATH=. python -m pytest backend/tests/
 cd web && npm run lint && npm test && npm run build && npm run test:e2e
 ```
 
-## Run locally
+CI runs all of this on every pull request, together with dependency audits, Docker builds and every migration applied to a throwaway PostgreSQL.
 
-Requires Python 3.12, Node.js 22 and a Supabase project. Full guide: [docs/setup.md](docs/setup.md).
-
-```bash
-# Backend: copy backend/.env.example to .env in the repo root and fill it in
-python -m venv .venv && source .venv/bin/activate   # Windows: .venv\Scripts\Activate.ps1
-pip install -r backend/requirements-test.txt
-python -m backend.app                               # http://localhost:5000
-
-# Web: copy web/.env.example to web/.env.local and fill it in
-cd web && npm ci && npm run dev                     # http://localhost:3000
-```
-
-On Windows, `scripts/launch_dev.ps1` starts both.
+---
 
 ## Deployment and status
 
@@ -138,7 +240,9 @@ What is built and what is live are kept apart (checked 2026-11-26):
 
 Remaining steps: [production checklist](docs/engineering/PRODUCTION_READINESS_CHECKLIST.md).
 
-Ordered migrations live in `backend/scripts/` (`00` to `21`) and are applied deliberately, never automatically. Migration 14 drops retired tables, so back up first and read [docs/supabase_setup.md](docs/supabase_setup.md).
+> **Note:** Migrations are applied deliberately, never automatically. Migration 14 drops retired tables, so back up first and read [docs/supabase_setup.md](docs/supabase_setup.md).
+
+---
 
 ## Documentation
 
@@ -151,6 +255,8 @@ Ordered migrations live in `backend/scripts/` (`00` to `21`) and are applied del
 | Write-up | [How RAG systems really work](https://medium.com/@akifkeklik/rag-sistemleri-ger%C3%A7ekte-nas%C4%B1l-%C3%A7al%C4%B1%C5%9F%C4%B1r-5b7fb0436d14): embeddings, pgvector, clean architecture and AI evaluation, using Libris as the example (Medium, Turkish) |
 
 Some engineering reports are written in Turkish.
+
+---
 
 ## Security
 
