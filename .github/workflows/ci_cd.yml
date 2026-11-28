@@ -11,11 +11,9 @@ on:
       - 'docs/**'
       - '.gitignore'
       - '.gitattributes'
+  # Pull requests always run: main requires these checks, so a docs-only PR must produce them too.
   pull_request:
     branches: [ main, develop ]
-    paths-ignore:
-      - '**.md'
-      - 'docs/**'
   workflow_dispatch: # Allows manual trigger from GitHub UI
 
 permissions:
