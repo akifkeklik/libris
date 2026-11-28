@@ -84,7 +84,7 @@ Both Web and Mobile store and validate the identical schema:
 ```json
 {
   "themeMode": "light" | "dark" | "system",
-  "colorPalette": "lavender_dream" | "rose_quartz" | "mint_breeze" | "ocean_mist" | "peach_blossom" | "sage_garden" | "vanilla_cream" | "arctic_sky",
+  "colorPalette": "ruby_red" | "tangerine" | "amber_gold" | "emerald" | "lagoon_teal" | "cobalt_blue" | "violet" | "fuchsia" | "graphite",
   "fontFamily": "serif" | "sans" | "mono",
   "fontScale": 0.9 | 1.0 | 1.15 | 1.3,
   "lineSpacing": "normal" | "relaxed",
@@ -98,7 +98,7 @@ Both Web and Mobile store and validate the identical schema:
 ### 5.2 Zero-FOUC Web Implementation
 - An inline script in `<head>` reads `localStorage` before paint and applies attributes to `document.documentElement` (`data-theme`, `data-palette`, `data-font`, `data-scale`, `data-contrast`, `data-spacing`, `data-motion`, `lang`).
 - React `PreferencesProvider` provides reactive state, system media-query subscriptions, and live updates.
-- Themes: 10 themes × light/dark, one per hue family (red, coral, gold, olive, mint, azure, indigo, violet, rose, neutral graphite) so no two look alike. Base colours per combination live in `web/src/app/themes.css`; borders, tints, shadows and legacy aliases are derived there once with `color-mix`, so components use tokens only. Palette ids saved by earlier releases are migrated (`LEGACY_THEME_MAP` in `web/src/lib/themes.ts`). `src/__tests__/themes.test.ts` checks WCAG AA for all 20 combinations and a minimum perceptual distance (OKLab) between the themes' primary colours.
+- Themes: 9 themes × light/dark: eight saturated hues about 40° apart on the OKLCH wheel (ruby, tangerine, amber, emerald, teal, cobalt, violet, fuchsia) plus neutral graphite, so no two look alike. They are generated in OKLCH: each primary is the brightest tone that still passes AA with its text colour. Base colours per combination live in `web/src/app/themes.css`; borders, tints, shadows and legacy aliases are derived there once with `color-mix`, so components use tokens only. Palette ids saved by earlier releases are migrated (`LEGACY_THEME_MAP` in `web/src/lib/themes.ts`). `src/__tests__/themes.test.ts` checks WCAG AA for all 18 combinations and a minimum perceptual distance of 0.08 (OKLab) between the themes' primary colours.
 - Robust corruption recovery: any invalid or unparsable JSON falls back gracefully to `DEFAULT_PREFERENCES`.
 
 ---

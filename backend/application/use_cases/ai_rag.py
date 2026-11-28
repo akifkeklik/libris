@@ -304,23 +304,26 @@ def _localized(lang: str, messages: Dict[str, str]) -> str:
 
 # Theme names as the web app shows them (web/src/lib/i18n.ts), used in action confirmations.
 _PALETTE_NAMES = {
-    "cherry_red": {"en": "Cherry Red", "tr": "Kiraz Kırmızısı", "de": "Kirschrot"},
-    "peach_blossom": {"en": "Peach Blossom", "tr": "Şeftali Çiçeği", "de": "Pfirsichblüte"},
-    "honey_gold": {"en": "Honey Gold", "tr": "Bal Altını", "de": "Honiggold"},
-    "sage_garden": {"en": "Sage Garden", "tr": "Adaçayı Bahçesi", "de": "Salbeigarten"},
-    "mint_breeze": {"en": "Mint Breeze", "tr": "Nane Esintisi", "de": "Minzbrise"},
-    "ocean_mist": {"en": "Ocean Mist", "tr": "Okyanus Sisi", "de": "Meeresnebel"},
-    "indigo_dusk": {"en": "Indigo Dusk", "tr": "Çivit Akşamı", "de": "Indigodämmerung"},
-    "lavender_dream": {"en": "Lavender Dream", "tr": "Lavanta Rüyası", "de": "Lavendeltraum"},
-    "rose_quartz": {"en": "Rose Quartz", "tr": "Gül Kuvarsı", "de": "Rosenquarz"},
-    "graphite_slate": {"en": "Graphite", "tr": "Grafit", "de": "Graphit"},
+    "ruby_red": {"en": "Ruby Red", "tr": "Yakut Kırmızısı", "de": "Rubinrot"},
+    "tangerine": {"en": "Tangerine", "tr": "Mandalina", "de": "Mandarine"},
+    "amber_gold": {"en": "Amber Gold", "tr": "Kehribar Altını", "de": "Bernsteingold"},
+    "emerald": {"en": "Emerald", "tr": "Zümrüt", "de": "Smaragd"},
+    "lagoon_teal": {"en": "Teal Lagoon", "tr": "Lagün Turkuazı", "de": "Lagunentürkis"},
+    "cobalt_blue": {"en": "Cobalt Blue", "tr": "Kobalt Mavisi", "de": "Kobaltblau"},
+    "violet": {"en": "Violet", "tr": "Menekşe", "de": "Violett"},
+    "fuchsia": {"en": "Fuchsia", "tr": "Fuşya", "de": "Fuchsia"},
+    "graphite": {"en": "Graphite", "tr": "Grafit", "de": "Graphit"},
 }
 # Mirrors LEGACY_THEME_MAP in web/src/lib/themes.ts: the theme a legacy id is shown as.
 _LEGACY_PALETTE_TARGET = {
-    "ocean_blue": "ocean_mist", "powder_blue": "ocean_mist", "forest_green": "mint_breeze",
-    "turquoise": "mint_breeze", "sage": "sage_garden", "lavender": "lavender_dream",
-    "editorial": "lavender_dream", "terracotta": "peach_blossom", "peach": "peach_blossom",
-    "amber": "honey_gold", "rose": "rose_quartz", "vanilla_cream": "honey_gold", "arctic_sky": "ocean_mist",
+    "cherry_red": "ruby_red", "peach_blossom": "tangerine", "honey_gold": "amber_gold",
+    "sage_garden": "emerald", "mint_breeze": "emerald", "ocean_mist": "lagoon_teal",
+    "indigo_dusk": "cobalt_blue", "lavender_dream": "violet", "rose_quartz": "fuchsia",
+    "graphite_slate": "graphite", "ocean_blue": "cobalt_blue", "powder_blue": "lagoon_teal",
+    "forest_green": "emerald", "turquoise": "lagoon_teal", "sage": "emerald",
+    "lavender": "violet", "editorial": "violet", "terracotta": "tangerine",
+    "peach": "tangerine", "amber": "amber_gold", "rose": "fuchsia",
+    "vanilla_cream": "amber_gold", "arctic_sky": "lagoon_teal",
 }
 
 # ── Follow-up questions ──────────────────────────────────────────────────────
@@ -688,10 +691,20 @@ def _detect_action_intent(query: str, lang: str = "tr") -> Optional[Dict[str, An
     q = query.lower()
 
     # 1. Palette intent
-    # The ten current themes come first, so "lavender dream" is not caught by "lavender".
+    # The nine current themes come first, then the previous set's names, then older names, so
+    # "lavender dream" is not caught by "lavender".
     # Legacy names keep returning their legacy ids (the web client migrates them); the answer
     # names the theme the user will actually see, in the query language only.
     palette_patterns = {
+        "ruby_red": [r"ruby", r"yakut", r"rubinrot"],
+        "tangerine": [r"tangerine", r"mandalina", r"mandarine"],
+        "amber_gold": [r"amber\s*gold", r"kehribar\s*alt[ıi]n", r"bernsteingold"],
+        "emerald": [r"emerald", r"z[üu]mr[üu]t", r"smaragd"],
+        "lagoon_teal": [r"lagoon", r"lag[üu]n", r"lagunent[üu]rkis"],
+        "cobalt_blue": [r"cobalt", r"kobalt"],
+        "violet": [r"\bviolett?\b", r"menek[şs]e"],
+        "fuchsia": [r"fuchsia", r"fu[şs]ya"],
+        "graphite": [r"graphite", r"grafit", r"graphit"],
         "cherry_red": [r"cherry\s*red", r"kiraz\s*k[ıi]rm[ıi]z", r"kirschrot"],
         "peach_blossom": [r"peach\s*blossom", r"[şs]eftali\s*[çc]i[çc]e", r"pfirsichbl[üu]te"],
         "honey_gold": [r"honey\s*gold", r"bal\s*alt[ıi]n", r"honiggold"],
@@ -701,7 +714,6 @@ def _detect_action_intent(query: str, lang: str = "tr") -> Optional[Dict[str, An
         "indigo_dusk": [r"indigo", r"[çc]ivit", r"indigod[äa]mmerung"],
         "lavender_dream": [r"lavender\s*dream", r"lavanta\s*r[üu]ya", r"lavendeltraum"],
         "rose_quartz": [r"rose\s*quartz", r"g[üu]l\s*kuvars", r"rosenquarz"],
-        "graphite_slate": [r"graphite", r"grafit", r"graphit"],
         "vanilla_cream": [r"vanilla\s*cream", r"vanilya\s*krem", r"vanillecreme"],
         "arctic_sky": [r"arctic\s*sky", r"arktik\s*g[öo]ky", r"arktischer\s*himmel"],
         "ocean_blue": [r"okyanus\s*mavisi?", r"ocean\s*blue", r"ozeanblau"],

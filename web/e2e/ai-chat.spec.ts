@@ -7,7 +7,7 @@ import { test, expect } from '@playwright/test';
 test.beforeEach(async ({ page }) => {
   await page.addInitScript(() => {
     if (!sessionStorage.getItem('__seeded')) {
-      localStorage.setItem('libris_user_preferences', JSON.stringify({ themeMode: 'light', colorPalette: 'ocean_mist', language: 'en' }));
+      localStorage.setItem('libris_user_preferences', JSON.stringify({ themeMode: 'light', colorPalette: 'lagoon_teal', language: 'en' }));
       sessionStorage.setItem('__seeded', '1');
     }
   });

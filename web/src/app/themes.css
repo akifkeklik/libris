@@ -1,5 +1,5 @@
 /* ==========================================================================
-   LIBRIS THEMES — 10 themes × light / dark, one per hue family
+   LIBRIS THEMES — 9 themes × light / dark: 8 hues ~40° apart + graphite
    --------------------------------------------------------------------------
    Each theme block sets only base colours. Every other token (borders, tints,
    shadows, legacy aliases) is derived once below, so components never need a
@@ -9,7 +9,7 @@
    --primary / --accent values here.
    ========================================================================== */
 
-/* ── Derived tokens (shared by all 20 combinations) ─────────────────────── */
+/* ── Derived tokens (shared by all 18 combinations) ─────────────────────── */
 html[data-palette] {
   --foreground: var(--text-primary);
   --muted: var(--text-muted-strong);
@@ -102,144 +102,130 @@ html[data-theme="light"][data-palette] {
   --status-favorite: #be2f55; --status-reading: #9a5b07; --status-finished: #13795b;
 }
 
-/* ── 1. Cherry Red ──────────────────────────────────────────────────────── */
-html[data-theme="light"][data-palette="cherry_red"] {
-  --background: #fef7f7; --canvas-deep: #fbeceb; --surface: #ffffff;
-  --surface-elevated: #fffcfb; --surface-subtle: #fcedec;
-  --text-primary: #361717; --text-secondary: #745655; --text-muted: #7f6463;
-  --primary: #c43e45; --primary-hover: #af2934; --accent: #f28b66; --on-primary: #ffffff;
+/* ── 1. Ruby Red ────────────────────────────────────────────────────────── */
+html[data-theme="light"][data-palette="ruby_red"] {
+  --background: #fff8f8; --canvas-deep: #fbefef; --surface: #ffffff;
+  --surface-elevated: #fffdfd; --surface-subtle: #fbf1f1;
+  --text-primary: #2b1e1d; --text-secondary: #635453; --text-muted: #6d5f5f;
+  --primary: #d92641; --primary-hover: #c20231; --accent: #fe8d6a; --on-primary: #ffffff;
 }
-html[data-theme="dark"][data-palette="cherry_red"] {
-  --background: #170c0c; --canvas-deep: #110707; --surface: #231515;
-  --surface-elevated: #2f1f1e; --surface-subtle: #1d1111;
-  --text-primary: #fceae8; --text-secondary: #b79e9c; --text-muted: #977c7a;
-  --primary: #eb7675; --primary-hover: #f58b88; --accent: #feb79e; --on-primary: #2c0809;
-}
-
-/* ── 2. Peach Blossom ───────────────────────────────────────────────────── */
-html[data-theme="light"][data-palette="peach_blossom"] {
-  --background: #fef7f4; --canvas-deep: #faede7; --surface: #ffffff;
-  --surface-elevated: #fefcfb; --surface-subtle: #fbeee8;
-  --text-primary: #341a0b; --text-secondary: #70594e; --text-muted: #7a675e;
-  --primary: #b05315; --primary-hover: #9a4303; --accent: #dd9a5d; --on-primary: #ffffff;
-}
-html[data-theme="dark"][data-palette="peach_blossom"] {
-  --background: #160d08; --canvas-deep: #100805; --surface: #221610;
-  --surface-elevated: #2e2019; --surface-subtle: #1d120d;
-  --text-primary: #f9ebe5; --text-secondary: #b3a097; --text-muted: #927f75;
-  --primary: #da865a; --primary-hover: #e69971; --accent: #f3bf92; --on-primary: #290c00;
+html[data-theme="dark"][data-palette="ruby_red"] {
+  --background: #140d0d; --canvas-deep: #0d0807; --surface: #201717;
+  --surface-elevated: #2a2020; --surface-subtle: #1b1312;
+  --text-primary: #f4ecec; --text-secondary: #bcadac; --text-muted: #a39494;
+  --primary: #fe626c; --primary-hover: #ff8386; --accent: #ffb7a0; --on-primary: #221010;
 }
 
-/* ── 3. Honey Gold ──────────────────────────────────────────────────────── */
-html[data-theme="light"][data-palette="honey_gold"] {
-  --background: #fdf9f1; --canvas-deep: #f5efe5; --surface: #ffffff;
-  --surface-elevated: #fffcf7; --surface-subtle: #f7f0e5;
-  --text-primary: #2c1f04; --text-secondary: #675c49; --text-muted: #72695a;
-  --primary: #8e6704; --primary-hover: #795702; --accent: #d59f5e; --on-primary: #ffffff;
+/* ── 2. Tangerine ───────────────────────────────────────────────────────── */
+html[data-theme="light"][data-palette="tangerine"] {
+  --background: #fef9f6; --canvas-deep: #faf0eb; --surface: #ffffff;
+  --surface-elevated: #fffdfc; --surface-subtle: #faf2ed;
+  --text-primary: #2a1f18; --text-secondary: #62554d; --text-muted: #6c615a;
+  --primary: #b45700; --primary-hover: #9a4901; --accent: #ea9f3b; --on-primary: #ffffff;
 }
-html[data-theme="dark"][data-palette="honey_gold"] {
-  --background: #140f06; --canvas-deep: #0e0903; --surface: #1f180d;
-  --surface-elevated: #2a2316; --surface-subtle: #1a140a;
-  --text-primary: #f4eee3; --text-secondary: #aca394; --text-muted: #8a8170;
-  --primary: #c19746; --primary-hover: #cda861; --accent: #ecc293; --on-primary: #1f1401;
-}
-
-/* ── 4. Sage Garden ─────────────────────────────────────────────────────── */
-html[data-theme="light"][data-palette="sage_garden"] {
-  --background: #f8faf3; --canvas-deep: #eff1e8; --surface: #ffffff;
-  --surface-elevated: #fcfdf9; --surface-subtle: #f0f3e8;
-  --text-primary: #20240e; --text-secondary: #5b5f4d; --text-muted: #696c5e;
-  --primary: #68751f; --primary-hover: #576401; --accent: #92b880; --on-primary: #ffffff;
-}
-html[data-theme="dark"][data-palette="sage_garden"] {
-  --background: #0f1008; --canvas-deep: #090b05; --surface: #191b11;
-  --surface-elevated: #23251a; --surface-subtle: #14160d;
-  --text-primary: #edf0e6; --text-secondary: #a3a699; --text-muted: #808475;
-  --primary: #99a762; --primary-hover: #a9b678; --accent: #b8d5aa; --on-primary: #141900;
+html[data-theme="dark"][data-palette="tangerine"] {
+  --background: #140e0b; --canvas-deep: #0d0806; --surface: #1f1813;
+  --surface-elevated: #29211c; --surface-subtle: #1a130f;
+  --text-primary: #f3ede9; --text-secondary: #bbaea7; --text-muted: #a2958e;
+  --primary: #f27700; --primary-hover: #fe8b39; --accent: #fabd75; --on-primary: #211209;
 }
 
-/* ── 5. Mint Breeze ─────────────────────────────────────────────────────── */
-html[data-theme="light"][data-palette="mint_breeze"] {
-  --background: #f3fbf9; --canvas-deep: #e8f3ef; --surface: #ffffff;
-  --surface-elevated: #f9fefc; --surface-subtle: #e8f4f0;
-  --text-primary: #092821; --text-secondary: #4c625b; --text-muted: #5e6f6a;
-  --primary: #057c67; --primary-hover: #066957; --accent: #61bdb7; --on-primary: #ffffff;
+/* ── 3. Amber Gold ──────────────────────────────────────────────────────── */
+html[data-theme="light"][data-palette="amber_gold"] {
+  --background: #fcfaf5; --canvas-deep: #f6f2e9; --surface: #ffffff;
+  --surface-elevated: #fefdfc; --surface-subtle: #f7f3ec;
+  --text-primary: #262116; --text-secondary: #5d584b; --text-muted: #676358;
+  --primary: #8d6d01; --primary-hover: #785c00; --accent: #bcb64c; --on-primary: #ffffff;
 }
-html[data-theme="dark"][data-palette="mint_breeze"] {
-  --background: #08120f; --canvas-deep: #040c0a; --surface: #101c19;
-  --surface-elevated: #192723; --surface-subtle: #0d1714;
-  --text-primary: #e6f2ee; --text-secondary: #98a9a4; --text-muted: #758681;
-  --primary: #57b29b; --primary-hover: #71c0ab; --accent: #98d9d4; --on-primary: #001b15;
-}
-
-/* ── 6. Ocean Mist ──────────────────────────────────────────────────────── */
-html[data-theme="light"][data-palette="ocean_mist"] {
-  --background: #f4fafe; --canvas-deep: #e6f2f9; --surface: #ffffff;
-  --surface-elevated: #fafdfe; --surface-subtle: #e7f3fb;
-  --text-primary: #082532; --text-secondary: #4c606a; --text-muted: #5d6d76;
-  --primary: #00769f; --primary-hover: #066386; --accent: #59bbd0; --on-primary: #ffffff;
-}
-html[data-theme="dark"][data-palette="ocean_mist"] {
-  --background: #071116; --canvas-deep: #040b10; --surface: #0e1b22;
-  --surface-elevated: #17262e; --surface-subtle: #0b171d;
-  --text-primary: #e5f0f7; --text-secondary: #98a7b0; --text-muted: #74858e;
-  --primary: #55a9d3; --primary-hover: #6eb8de; --accent: #93d7e7; --on-primary: #001925;
+html[data-theme="dark"][data-palette="amber_gold"] {
+  --background: #120f09; --canvas-deep: #0b0905; --surface: #1c1912;
+  --surface-elevated: #26221a; --surface-subtle: #17150e;
+  --text-primary: #f1eee8; --text-secondary: #b6b1a4; --text-muted: #9d988c;
+  --primary: #c39806; --primary-hover: #d6a702; --accent: #d3cf7f; --on-primary: #1c1505;
 }
 
-/* ── 7. Indigo Dusk ─────────────────────────────────────────────────────── */
-html[data-theme="light"][data-palette="indigo_dusk"] {
-  --background: #f7f9fe; --canvas-deep: #eaf0fd; --surface: #ffffff;
-  --surface-elevated: #fcfcfe; --surface-subtle: #ebf1ff;
-  --text-primary: #16213a; --text-secondary: #545d73; --text-muted: #626a7c;
-  --primary: #466ac7; --primary-hover: #3657b3; --accent: #9ca2f5; --on-primary: #ffffff;
+/* ── 4. Emerald ─────────────────────────────────────────────────────────── */
+html[data-theme="light"][data-palette="emerald"] {
+  --background: #f7fcf8; --canvas-deep: #edf5ee; --surface: #ffffff;
+  --surface-elevated: #fcfefd; --surface-subtle: #eff6f0;
+  --text-primary: #1b251c; --text-secondary: #505c52; --text-muted: #5c665e;
+  --primary: #04833b; --primary-hover: #026f31; --accent: #56c9a2; --on-primary: #ffffff;
 }
-html[data-theme="dark"][data-palette="indigo_dusk"] {
-  --background: #0b0f19; --canvas-deep: #060a13; --surface: #141926;
-  --surface-elevated: #1d2432; --surface-subtle: #101520;
-  --text-primary: #e9effb; --text-secondary: #9da5b6; --text-muted: #798294;
-  --primary: #799bee; --primary-hover: #8cacf7; --accent: #c0c5ff; --on-primary: #091431;
-}
-
-/* ── 8. Lavender Dream ──────────────────────────────────────────────────── */
-html[data-theme="light"][data-palette="lavender_dream"] {
-  --background: #fbf7ff; --canvas-deep: #f4edfa; --surface: #ffffff;
-  --surface-elevated: #fdfcff; --surface-subtle: #f5eefb;
-  --text-primary: #281b32; --text-secondary: #63596c; --text-muted: #706877;
-  --primary: #8959aa; --primary-hover: #774897; --accent: #cf93cc; --on-primary: #ffffff;
-}
-html[data-theme="dark"][data-palette="lavender_dream"] {
-  --background: #120d17; --canvas-deep: #0d0811; --surface: #1d1623;
-  --surface-elevated: #28202f; --surface-subtle: #18121d;
-  --text-primary: #f2ecf7; --text-secondary: #a9a1b0; --text-muted: #867e8e;
-  --primary: #b38bd2; --primary-hover: #c19cdd; --accent: #e7b9e5; --on-primary: #1e0c2a;
+html[data-theme="dark"][data-palette="emerald"] {
+  --background: #0c110d; --canvas-deep: #060a07; --surface: #151b16;
+  --surface-elevated: #1e251f; --surface-subtle: #111712;
+  --text-primary: #ebf0eb; --text-secondary: #a9b4ab; --text-muted: #919c92;
+  --primary: #43b966; --primary-hover: #62c77c; --accent: #89dfbf; --on-primary: #0c1a0f;
 }
 
-/* ── 9. Rose Quartz ─────────────────────────────────────────────────────── */
-html[data-theme="light"][data-palette="rose_quartz"] {
-  --background: #fef7fa; --canvas-deep: #f9ecf1; --surface: #ffffff;
-  --surface-elevated: #fefcfd; --surface-subtle: #fbedf2;
-  --text-primary: #331724; --text-secondary: #6f5761; --text-muted: #79656d;
-  --primary: #ae4b7c; --primary-hover: #9a396a; --accent: #e78c9d; --on-primary: #ffffff;
+/* ── 5. Teal Lagoon ─────────────────────────────────────────────────────── */
+html[data-theme="light"][data-palette="lagoon_teal"] {
+  --background: #f5fcfd; --canvas-deep: #e9f5f7; --surface: #ffffff;
+  --surface-elevated: #fcfefe; --surface-subtle: #ecf6f8;
+  --text-primary: #152427; --text-secondary: #4b5b5f; --text-muted: #586669;
+  --primary: #077d8c; --primary-hover: #046a77; --accent: #68bde2; --on-primary: #ffffff;
 }
-html[data-theme="dark"][data-palette="rose_quartz"] {
-  --background: #160c10; --canvas-deep: #10070b; --surface: #22151a;
-  --surface-elevated: #2e1f25; --surface-subtle: #1c1116;
-  --text-primary: #f8eaf0; --text-secondary: #b29ea6; --text-muted: #917d85;
-  --primary: #d67ea6; --primary-hover: #e291b5; --accent: #fbb4c0; --on-primary: #290819;
+html[data-theme="dark"][data-palette="lagoon_teal"] {
+  --background: #091112; --canvas-deep: #050a0c; --surface: #121b1d;
+  --surface-elevated: #1a2527; --surface-subtle: #0e1718;
+  --text-primary: #e8f0f1; --text-secondary: #a5b4b7; --text-muted: #8c9c9e;
+  --primary: #09b2c7; --primary-hover: #37c2d7; --accent: #94d5f3; --on-primary: #031a1e;
 }
 
-/* ── 10. Graphite ───────────────────────────────────────────────────────── */
-html[data-theme="light"][data-palette="graphite_slate"] {
-  --background: #f7f9fd; --canvas-deep: #edf0f5; --surface: #ffffff;
-  --surface-elevated: #fbfdff; --surface-subtle: #edf1f7;
-  --text-primary: #1f2226; --text-secondary: #5b5e61; --text-muted: #686a6d;
-  --primary: #646e7c; --primary-hover: #535d6a; --accent: #a3acb8; --on-primary: #ffffff;
+/* ── 6. Cobalt Blue ─────────────────────────────────────────────────────── */
+html[data-theme="light"][data-palette="cobalt_blue"] {
+  --background: #f8fafe; --canvas-deep: #edf3fb; --surface: #ffffff;
+  --surface-elevated: #fdfdfe; --surface-subtle: #eff4fb;
+  --text-primary: #1b222c; --text-secondary: #505964; --text-muted: #5c646e;
+  --primary: #0270da; --primary-hover: #0260bb; --accent: #98abff; --on-primary: #ffffff;
 }
-html[data-theme="dark"][data-palette="graphite_slate"] {
-  --background: #0d1014; --canvas-deep: #080a0e; --surface: #161a1f;
-  --surface-elevated: #20242a; --surface-subtle: #12151a;
-  --text-primary: #edeef0; --text-secondary: #a3a5a7; --text-muted: #808285;
-  --primary: #969fac; --primary-hover: #a6afba; --accent: #c4cbd4; --on-primary: #12161c;
+html[data-theme="dark"][data-palette="cobalt_blue"] {
+  --background: #0c1015; --canvas-deep: #07090e; --surface: #151a20;
+  --surface-elevated: #1e232a; --surface-subtle: #11151b;
+  --text-primary: #ebeff4; --text-secondary: #aab2bd; --text-muted: #9199a4;
+  --primary: #54a0fe; --primary-hover: #73b1ff; --accent: #b9c8fe; --on-primary: #0c1723;
+}
+
+/* ── 7. Violet ──────────────────────────────────────────────────────────── */
+html[data-theme="light"][data-palette="violet"] {
+  --background: #faf9ff; --canvas-deep: #f3f1fb; --surface: #ffffff;
+  --surface-elevated: #fdfdff; --surface-subtle: #f4f2fb;
+  --text-primary: #22202b; --text-secondary: #595663; --text-muted: #64616d;
+  --primary: #8354de; --primary-hover: #7241c9; --accent: #d293f4; --on-primary: #ffffff;
+}
+html[data-theme="dark"][data-palette="violet"] {
+  --background: #100e14; --canvas-deep: #09080d; --surface: #1a1820;
+  --surface-elevated: #23212a; --surface-subtle: #15141a;
+  --text-primary: #efedf4; --text-secondary: #b1afbc; --text-muted: #9996a3;
+  --primary: #a884ff; --primary-hover: #b59aff; --accent: #e4b5ff; --on-primary: #171322;
+}
+
+/* ── 8. Fuchsia ─────────────────────────────────────────────────────────── */
+html[data-theme="light"][data-palette="fuchsia"] {
+  --background: #fef8fc; --canvas-deep: #f9eff5; --surface: #ffffff;
+  --surface-elevated: #fffdfe; --surface-subtle: #f9f1f6;
+  --text-primary: #291e25; --text-secondary: #61545c; --text-muted: #6b5f66;
+  --primary: #c1319d; --primary-hover: #ac158b; --accent: #fe83b1; --on-primary: #ffffff;
+}
+html[data-theme="dark"][data-palette="fuchsia"] {
+  --background: #130d11; --canvas-deep: #0c080a; --surface: #1e171c;
+  --surface-elevated: #282025; --surface-subtle: #191317;
+  --text-primary: #f3ecf0; --text-secondary: #b9adb5; --text-muted: #a0949c;
+  --primary: #ee5ec7; --primary-hover: #f977d3; --accent: #ffb1ca; --on-primary: #1f111a;
+}
+
+/* ── 9. Graphite ────────────────────────────────────────────────────────── */
+html[data-theme="light"][data-palette="graphite"] {
+  --background: #f8fafe; --canvas-deep: #ecf3ff; --surface: #ffffff;
+  --surface-elevated: #fdfdff; --surface-subtle: #eef4ff;
+  --text-primary: #182232; --text-secondary: #4d596c; --text-muted: #596475;
+  --primary: #6b727c; --primary-hover: #5b616b; --accent: #afb0ba; --on-primary: #ffffff;
+}
+html[data-theme="dark"][data-palette="graphite"] {
+  --background: #0a1018; --canvas-deep: #050911; --surface: #131a25;
+  --surface-elevated: #1b232f; --surface-subtle: #0f151f;
+  --text-primary: #e9eff8; --text-secondary: #a6b2c5; --text-muted: #8e99ab;
+  --primary: #989faa; --primary-hover: #a8aeb8; --accent: #c9cad2; --on-primary: #08152c;
 }
 
 /* ── Theme switch transition ────────────────────────────────────────────────
@@ -260,7 +246,8 @@ html[data-motion="reduced"].theme-switching * {
 /* ── Theme picker (Settings → Appearance) ───────────────────────────────── */
 .theme-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  /* Nine themes: three even rows instead of a lone last card. */
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 0.75rem;
 }
 
@@ -337,7 +324,7 @@ html[data-motion="reduced"].theme-switching * {
 .theme-option-label svg { color: var(--primary); flex-shrink: 0; }
 
 @media (max-width: 480px) {
-  .theme-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.6rem; }
+  .theme-grid { gap: 0.5rem; }
   .theme-option-preview { height: 48px; }
 }
 
