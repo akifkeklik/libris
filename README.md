@@ -148,7 +148,7 @@ Ordered migrations live in `backend/scripts/` (`00` to `21`) and are applied del
 | Phase reports | [1](docs/engineering/PHASE_1_REPORT.md) · [2](docs/engineering/PHASE_2_REPORT.md) · [3](docs/engineering/PHASE_3_REPORT.md) · [4](docs/engineering/PHASE_4_REPORT.md) · [5](docs/engineering/PHASE_5_REPORT.md) · [UI review](docs/engineering/UI_UX_REVIEW_REPORT.md) |
 | AI evaluation and readiness | [Live evaluation](docs/engineering/AI_LIVE_EVALUATION_REPORT.md) · [Gemini readiness](docs/engineering/GEMINI_PRODUCTION_READINESS.md) |
 | Going to production | [Checklist](docs/engineering/PRODUCTION_READINESS_CHECKLIST.md) · [Runbook](docs/engineering/PHASE_0_PRODUCTION_RUNBOOK.md) |
-| Writing | [How RAG systems really work](https://medium.com/@akifkeklik/rag-sistemleri-ger%C3%A7ekte-nas%C4%B1l-%C3%A7al%C4%B1%C5%9F%C4%B1r-5b7fb0436d14) (Medium, Turkish) |
+| Write-up | [How RAG systems really work](https://medium.com/@akifkeklik/rag-sistemleri-ger%C3%A7ekte-nas%C4%B1l-%C3%A7al%C4%B1%C5%9F%C4%B1r-5b7fb0436d14): embeddings, pgvector, clean architecture and AI evaluation, using Libris as the example (Medium, Turkish) |
 
 Some engineering reports are written in Turkish.
 
