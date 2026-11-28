@@ -61,7 +61,7 @@ Most of what we read is gone within weeks. Flashcard apps fix that, but only if 
 | **Reminders** | Daily e-mail or Web Push, idempotent per reader and day, one-click unsubscribe. |
 | **Discovery** | About 6,400 books, TF-IDF similar books, and an Ask AI assistant grounded in the catalogue (pgvector + Gemini). |
 | **Your data** | Full export, Anki `.apkg` export, self-service account deletion. |
-| **Accessible and multilingual** | Six languages, keyboard-first controls, contrast-checked light and dark themes. |
+| **Accessible and multilingual** | Six languages, keyboard-first controls, nine colour themes in light and dark, every combination checked for WCAG AA contrast. |
 
 ## Architecture
 
