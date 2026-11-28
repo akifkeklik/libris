@@ -101,19 +101,24 @@ def test_action_intent_palette_lavender(client, auth_headers):
 @pytest.mark.parametrize(
     "query, palette",
     [
+        ("Switch the theme to Fuchsia", "fuchsia"),
+        ("Temayı Zümrüt yap", "emerald"),
+        ("Set the palette to Violet", "violet"),
+        ("Farbe Kobaltblau", "cobalt_blue"),
+        ("Temayı Yakut Kırmızısı yap", "ruby_red"),
+        ("Switch the theme to Amber Gold", "amber_gold"),
+        ("Temayı Lagün Turkuazı yap", "lagoon_teal"),
+        ("Tema mandalina olsun, yap", "tangerine"),
+        ("Use the graphite theme", "graphite"),
+        # Names from earlier releases keep their ids; the web client migrates them.
         ("Switch the theme to Rose Quartz", "rose_quartz"),
-        ("Temayı Nane Esintisi yap", "mint_breeze"),
         ("Set the palette to Lavender Dream", "lavender_dream"),
-        ("Farbe Salbeigarten", "sage_garden"),
         ("Use the Arctic Sky theme", "arctic_sky"),
-        ("Temayı Kiraz Kırmızısı yap", "cherry_red"),
-        ("Switch the theme to Honey Gold", "honey_gold"),
         ("Temayı çivit yap", "indigo_dusk"),
-        ("Use the graphite theme", "graphite_slate"),
     ],
 )
 def test_action_intent_palette_new_themes(client, auth_headers, query, palette):
-    """The ten current themes are recognised by name; legacy names keep their legacy ids."""
+    """The nine current themes are recognised by name; legacy names keep their legacy ids."""
     resp = client.post("/api/ai/chat", headers=auth_headers, data=json.dumps({"query": query}))
     data = resp.get_json()
     assert data["status"] == "action_executed"
@@ -296,10 +301,11 @@ def test_llm_provider_unavailable_deterministic_fallback(client, auth_headers, m
 
 
 @pytest.mark.parametrize("query, expected, foreign", [
-    ("Temayı Lavanta Rüyası yap", "Lavanta Rüyası", "Lavender Dream"),
-    ("Switch the theme to Rose Quartz", "Rose Quartz", "Gül Kuvarsı"),
+    ("Temayı Menekşe yap", "Menekşe", "Violet"),
+    ("Switch the theme to Cobalt Blue", "Cobalt Blue", "Kobalt Mavisi"),
     # A legacy name is confirmed as the theme the user will actually see after migration.
-    ("Vurgu rengini kehribar yap", "Bal Altını", "Amber"),
+    ("Vurgu rengini kehribar yap", "Kehribar Altını", "Amber Gold"),
+    ("Switch the theme to Rose Quartz", "Fuchsia", "Fuşya"),
 ])
 def test_palette_confirmation_names_the_theme_in_the_query_language_only(client, auth_headers, query, expected, foreign):
     data = client.post("/api/ai/chat", headers=auth_headers, data=json.dumps({"query": query})).get_json()

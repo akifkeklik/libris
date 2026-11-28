@@ -27,8 +27,8 @@ function contrast(a: string, b: string): number {
   return (hi + 0.05) / (lo + 0.05);
 }
 
-test('there are exactly 10 themes and every one defines both a light and a dark variant (20 blocks)', () => {
-  assert.equal(THEME_IDS.length, 10);
+test('there are exactly 9 themes and every one defines both a light and a dark variant (18 blocks)', () => {
+  assert.equal(THEME_IDS.length, 9);
   let blocks = 0;
   for (const id of THEME_IDS) {
     for (const mode of ['light', 'dark'] as const) {
@@ -37,7 +37,7 @@ test('there are exactly 10 themes and every one defines both a light and a dark 
       blocks++;
     }
   }
-  assert.equal(blocks, 20);
+  assert.equal(blocks, 18);
 });
 
 test('dark variants are real dark palettes, not inverted light ones', () => {
@@ -50,7 +50,7 @@ test('dark variants are real dark palettes, not inverted light ones', () => {
   }
 });
 
-test('all 20 combinations meet WCAG AA (4.5:1) for body, muted text and text on the primary colour', () => {
+test('all 18 combinations meet WCAG AA (4.5:1) for body, muted text and text on the primary colour', () => {
   const failures: string[] = [];
   for (const id of THEME_IDS) {
     for (const mode of ['light', 'dark'] as const) {
@@ -88,8 +88,8 @@ function oklab(hex: string): [number, number, number] {
 }
 
 test('no two themes look alike: primary colours are perceptually distinct in both modes', () => {
-  // The retired set had Ocean Mist and Arctic Sky 0.024 apart (practically the same blue).
-  const MIN_DISTANCE = 0.06;
+  // The retired sets had Ocean Mist and Arctic Sky 0.024 apart, and pastel neighbours near 0.06.
+  const MIN_DISTANCE = 0.08;
   const close: string[] = [];
   for (const mode of ['light', 'dark'] as const) {
     for (let i = 0; i < THEME_IDS.length; i++) {
@@ -143,7 +143,7 @@ function mix(a: string, b: string, p: number): string {
   return '#' + x.map((v, i) => Math.round(v * p + y[i] * (1 - p)).toString(16).padStart(2, '0')).join('');
 }
 
-test('text on tinted and card surfaces meets AA in all 20 themes (--primary-strong, --text-muted-strong)', () => {
+test('text on tinted and card surfaces meets AA in all 18 themes (--primary-strong, --text-muted-strong)', () => {
   // Same formulas as themes.css; the tint is the strongest one the UI uses (15% primary).
   assert.match(css, /--primary-strong: color-mix\(in srgb, var\(--primary\) 80%, var\(--text-primary\)\)/);
   assert.match(css, /--text-muted-strong: color-mix\(in srgb, var\(--text-muted\) 70%, var\(--text-primary\)\)/);

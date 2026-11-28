@@ -134,36 +134,36 @@ for (const theme of THEME_IDS) {
 }
 
 test('picking a theme and mode in the UI persists across reloads', async ({ page }) => {
-  await seedPreferences(page, { themeMode: 'light', colorPalette: 'ocean_mist' });
+  await seedPreferences(page, { themeMode: 'light', colorPalette: 'lagoon_teal' });
   await page.goto('/settings', { waitUntil: 'networkidle' });
 
-  const option = page.locator('[data-theme-option="rose_quartz"]');
+  const option = page.locator('[data-theme-option="fuchsia"]');
   await option.click();
   await expect(option).toHaveAttribute('aria-checked', 'true');
-  await expect(page.locator('html')).toHaveAttribute('data-palette', 'rose_quartz');
+  await expect(page.locator('html')).toHaveAttribute('data-palette', 'fuchsia');
   await expect(page.locator('[role="radiogroup"] [aria-checked="true"]')).toHaveCount(1);
 
   await page.locator('#nav-theme-toggle').click();
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
 
   await page.reload({ waitUntil: 'networkidle' });
-  await expect(page.locator('html')).toHaveAttribute('data-palette', 'rose_quartz');
+  await expect(page.locator('html')).toHaveAttribute('data-palette', 'fuchsia');
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
-  await expect(page.locator('[data-theme-option="rose_quartz"]')).toHaveAttribute('aria-checked', 'true');
+  await expect(page.locator('[data-theme-option="fuchsia"]')).toHaveAttribute('aria-checked', 'true');
   const stored = await page.evaluate(() => JSON.parse(localStorage.getItem('libris_user_preferences') || '{}'));
-  expect([stored.colorPalette, stored.themeMode]).toEqual(['rose_quartz', 'dark']);
+  expect([stored.colorPalette, stored.themeMode]).toEqual(['fuchsia', 'dark']);
 
   // Navigating keeps it too.
   await page.goto('/ai-discovery', { waitUntil: 'networkidle' });
-  await expect(page.locator('html')).toHaveAttribute('data-palette', 'rose_quartz');
+  await expect(page.locator('html')).toHaveAttribute('data-palette', 'fuchsia');
 });
 
 test('a palette saved by an earlier release is migrated before first paint', async ({ page }) => {
   await seedPreferences(page, { themeMode: 'dark', colorPalette: 'forest_green' });
   await page.goto('/', { waitUntil: 'networkidle' });
-  await expect(page.locator('html')).toHaveAttribute('data-palette', 'mint_breeze');
+  await expect(page.locator('html')).toHaveAttribute('data-palette', 'emerald');
   const history = await page.evaluate(() => (window as unknown as { __themeHistory: string[] }).__themeHistory);
-  expect(new Set(history)).toEqual(new Set(['dark/mint_breeze']));
+  expect(new Set(history)).toEqual(new Set(['dark/emerald']));
 });
 
 for (const scheme of ['light', 'dark'] as const) {
@@ -175,7 +175,7 @@ for (const scheme of ['light', 'dark'] as const) {
     await page.waitForTimeout(300);
     await expect(page.locator('html')).toHaveAttribute('data-theme', scheme);
     const history = await page.evaluate(() => (window as unknown as { __themeHistory: string[] }).__themeHistory);
-    expect(new Set(history)).toEqual(new Set([`${scheme}/ocean_mist`]));
+    expect(new Set(history)).toEqual(new Set([`${scheme}/lagoon_teal`]));
     await context.close();
   });
 }
