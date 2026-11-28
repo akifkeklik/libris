@@ -19,8 +19,15 @@ from typing import Any, Dict, Iterable, List, Optional, Set
 
 import numpy as np
 import pandas as pd
+from backend.domain.query_constraints import QueryConstraints
 from backend.domain.taxonomy import CANONICAL_CATEGORIES_ORDERED, CANONICAL_CATEGORY_MAP
-from backend.utils.preprocess import clean_text, normalize_isbn, preprocess_dataframe, work_id
+from backend.utils.preprocess import (
+    clean_text,
+    extract_year,
+    normalize_isbn,
+    preprocess_dataframe,
+    work_id,
+)
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.metrics.pairwise import cosine_similarity
 
@@ -433,6 +440,7 @@ class BookRecommender:
         preferred_authors: Optional[List[str]] = None,
         seed_sources: Optional[Dict[str, str]] = None,
         exclude: Optional[List[str]] = None,
+        constraints: Optional[QueryConstraints] = None,
     ) -> List[Dict[str, Any]]:
         """
         Generate personalized book recommendations with Rocchio relevance feedback,
@@ -441,6 +449,10 @@ class BookRecommender:
         `exclude` lists ISBNs (of any edition) that must not be returned, e.g. books already in
         the user's library. Unlike `dislikes` it carries no negative taste signal, and unlike a
         post-filter it is applied before ranking, so excluded books never use up result slots.
+
+        `constraints` (page count, publication year) are hard filters applied the same way. With
+        semantic scores and no seed, only books that received a vector score stay candidates:
+        otherwise popularity alone would fill the list with books that merely fit the numbers.
         """
         if not self.is_fitted:
             logger.info("Model not fitted. Fitting now...")
@@ -621,6 +633,14 @@ class BookRecommender:
         if excluded_indices:
             final_scores[list(excluded_indices)] = -1.0
 
+        if constraints is not None and not constraints.is_empty:
+            allowed = self._constraint_mask(constraints)
+            if semantic_scores and not seed_indices:
+                on_topic = np.zeros(len(self.df), dtype=bool)
+                on_topic[list(semantic_indices)] = True
+                allowed &= on_topic
+            final_scores[~allowed] = -1.0
+
         if use_diversity:
             # Maximal Marginal Relevance (MMR) for diversity
             recs = self._get_diverse_recommendations(final_scores, top_n)
@@ -700,6 +720,32 @@ class BookRecommender:
             )
 
         return recs[:top_n]
+
+    def _constraint_mask(self, constraints: QueryConstraints) -> np.ndarray:
+        """Rows satisfying `constraints`. Unknown page counts or years (0) never satisfy a bound."""
+        df = self.df
+        allowed = np.ones(len(df), dtype=bool)
+        if constraints.has_pages:
+            raw = df["page_count"] if "page_count" in df.columns else pd.Series(0, index=df.index)
+            pages = pd.to_numeric(raw, errors="coerce").fillna(0).to_numpy(dtype=float)
+            allowed &= pages > 0
+            if constraints.min_pages is not None:
+                allowed &= pages >= constraints.min_pages
+            if constraints.max_pages is not None:
+                allowed &= pages <= constraints.max_pages
+        if constraints.has_years:
+            if "year" in df.columns:
+                years = pd.to_numeric(df["year"], errors="coerce").fillna(0).to_numpy(dtype=float)
+            elif "published_date" in df.columns:
+                years = np.array([extract_year(str(v)) for v in df["published_date"]], dtype=float)
+            else:
+                years = np.zeros(len(df))
+            allowed &= years > 0
+            if constraints.min_year is not None:
+                allowed &= years >= constraints.min_year
+            if constraints.max_year is not None:
+                allowed &= years <= constraints.max_year
+        return allowed
 
     def _isbn_tiebreak_keys(self) -> np.ndarray:
         """Normalized ISBN per catalog row, used to order equal scores.

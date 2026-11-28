@@ -21,9 +21,31 @@ from ...domain.ports import (
     SemanticSearchUnavailable,
     UserInteractionRepository,
 )
-from ...utils.preprocess import normalize_isbn, work_id
+from ...domain.query_constraints import QueryConstraints, parse_query_constraints
+from ...utils.preprocess import extract_year, normalize_isbn, work_id
 
 logger = logging.getLogger(__name__)
+
+
+def _book_satisfies(book: Dict[str, Any], constraints: Optional[QueryConstraints]) -> bool:
+    """Whether a catalog record meets the query's page/year limits (always true without limits)."""
+    if constraints is None or constraints.is_empty:
+        return True
+    try:
+        pages = int(float(book.get("page_count") or 0))
+    except (TypeError, ValueError):
+        pages = 0
+    year = book.get("year")
+    try:
+        year = int(year) if year else extract_year(str(book.get("published_date") or "").split(".")[0])
+    except (TypeError, ValueError):
+        year = 0
+    return constraints.matches(pages, year)
+
+
+def _constraint_args(constraints: Optional[QueryConstraints]) -> Dict[str, Any]:
+    """`constraints=` for RecommenderPort.recommend, omitted when there are none."""
+    return {"constraints": constraints} if constraints is not None and not constraints.is_empty else {}
 
 
 def _turkish_lower(s: str) -> str:
@@ -1086,6 +1108,11 @@ class ProcessRagQueryUseCase:
         ))
         # Seeds are identified by ISBN (edition-aware), not title: different books can share a title.
         seed_ids = [str(m.get("isbn13")) for m in catalog_matches if m.get("isbn13")] if is_similar_query else []
+        # Explicit page/year limits ("under 300 pages", "2000'den sonra") are hard filters on
+        # catalog metadata: embeddings cannot apply them. They apply to the books we recommend
+        # (step 4 onwards), not to seeds or to questions about one named book, so "like Dune but
+        # under 300 pages" still uses Dune as the seed.
+        constraints = parse_query_constraints(query)
 
         # If it's a straightforward catalog inquiry (existence, rating, or author), bypass LLM and embeddings!
         if not is_similar_query:
@@ -1270,7 +1297,7 @@ class ProcessRagQueryUseCase:
         if embedding:
             try:
                 retrieved_books, retrieval_mode = self._semantic_retrieval(
-                    embedding, top_k=5, user_id=user_id, seed_ids=seed_ids
+                    embedding, top_k=5, user_id=user_id, seed_ids=seed_ids, constraints=constraints
                 )
             except SemanticSearchUnavailable as vs_err:
                 degraded_reason = retrieval_mode = "semantic_unavailable"
@@ -1280,21 +1307,27 @@ class ProcessRagQueryUseCase:
                 )
         if degraded_reason and not is_generic_rec:
             retrieved_books = self._fallback_retrieval(
-                query, lang, top_k=5, user_id=user_id, seed_ids=seed_ids
+                query, lang, top_k=5, user_id=user_id, seed_ids=seed_ids, constraints=constraints
             )
             if retrieved_books:
                 retrieval_mode = "seed_tfidf_fallback" if seed_ids else "lexical_fallback"
         retrieval_latency = round((time.time() - t_ret_start) * 1000, 2)
         degraded = degraded_reason is not None or retrieval_mode not in HEALTHY_RETRIEVAL_MODES
         response_status = retrieval_mode if degraded else "success"
+        # Named-book matches join the recommendations below only when they meet the limits too.
+        if not constraints.is_empty:
+            catalog_matches = [m for m in catalog_matches if _book_satisfies(m, constraints)]
 
         def _retrieval_metrics(mode: str) -> Dict[str, Any]:
             out: Dict[str, Any] = {"retrieval_mode": mode, "degraded": degraded}
             if degraded:
                 out["degraded_reason"] = degraded_reason or mode
+            if not constraints.is_empty:
+                out["query_constraints"] = constraints.to_dict()
             return out
 
-        if degraded and not catalog_matches and is_generic_rec and user_id is None:
+        # Popularity cannot honour page/year limits, so a constrained query never gets this list.
+        if degraded and not catalog_matches and is_generic_rec and user_id is None and constraints.is_empty:
             # Generic anonymous recommendations stay available while semantic retrieval is down,
             # using catalog popularity only. Labelled as a fallback and never cached.
             catalog_df = getattr(self._recommender, "df", None)
@@ -1636,9 +1669,11 @@ class ProcessRagQueryUseCase:
         top_k: int = 5,
         user_id: Optional[str] = None,
         seed_ids: Optional[List[str]] = None,
+        constraints: Optional[QueryConstraints] = None,
     ) -> tuple:
         """
-        Query-embedding retrieval -> (books, retrieval_mode). The query decides relevance: the
+        Query-embedding retrieval -> (books, retrieval_mode). `constraints` (explicit page/year
+        limits) are hard filters inside the ranking, so they never use up result slots. The query decides relevance: the
         user's library is only an exclusion list (books they already have), not a TF-IDF taste
         profile competing with the question. Raises SemanticSearchUnavailable when vector search
         cannot run.
@@ -1677,11 +1712,13 @@ class ProcessRagQueryUseCase:
         books = self._rank_candidates(
             top_k, library, dislikes, seed_ids, use_diversity=bool(seed_ids),
             seed_titles=seed_ids, semantic_scores=semantic_scores,
+            **_constraint_args(constraints),
         )
         return books, mode
 
     def _fallback_retrieval(
-        self, query: str, lang: str, top_k: int, user_id: Optional[str], seed_ids: List[str]
+        self, query: str, lang: str, top_k: int, user_id: Optional[str], seed_ids: List[str],
+        constraints: Optional[QueryConstraints] = None,
     ) -> List[Dict[str, Any]]:
         """
         Used only when semantic retrieval is unavailable. "Similar to <catalog book>" queries use
@@ -1696,14 +1733,20 @@ class ProcessRagQueryUseCase:
         library, dislikes = self._user_library(user_id)
         try:
             if seed_ids:
-                return self._rank_candidates(top_k, library, dislikes, seed_ids, seed_titles=seed_ids)
+                return self._rank_candidates(
+                    top_k, library, dislikes, seed_ids, seed_titles=seed_ids, **_constraint_args(constraints)
+                )
             if lang != "en" or not hasattr(self._recommender, "lexical_search"):
                 return []
             exclusions = list(library) + list(dislikes)
             # Exclusions are applied inside the ranking, so the request stays bounded no matter
             # how large the user's library is.
             extra = {"exclude": exclusions} if exclusions else {}
-            hits = self._recommender.lexical_search(query, limit=top_k + _CANDIDATE_MARGIN, **extra)
+            limit = top_k + _CANDIDATE_MARGIN
+            if constraints is not None and not constraints.is_empty:
+                limit *= 4  # lexical search has no metadata filter; leave room for the post-filter
+            hits = self._recommender.lexical_search(query, limit=limit, **extra)
+            hits = [h for h in hits or [] if _book_satisfies(h, constraints)]
             return self._filter_candidates(hits, top_k, library, dislikes, [])
         except Exception as e:
             logger.error(f"Fallback retrieval failed: {e}")

@@ -1,6 +1,8 @@
 import datetime
 from typing import Any, Dict, List, Optional, Protocol
 
+from .query_constraints import QueryConstraints
+
 
 class UserInteractionRepository(Protocol):
     def get_user_interactions(self, user_id: str) -> List[Dict[str, Any]]: ...
@@ -180,8 +182,10 @@ class RecommenderPort(Protocol):
         preferred_authors: Optional[List[str]] = None,
         seed_sources: Optional[Dict[str, str]] = None,
         exclude: Optional[List[str]] = None,
+        constraints: Optional[QueryConstraints] = None,
     ) -> List[Dict[str, Any]]:
-        """`exclude`: ISBNs (any edition) never to return, applied before ranking."""
+        """`exclude`: ISBNs (any edition) never to return, applied before ranking.
+        `constraints`: page/year limits a returned book must satisfy, applied before ranking."""
         ...
 
 
