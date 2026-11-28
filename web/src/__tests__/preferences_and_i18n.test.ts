@@ -23,7 +23,7 @@ test('parsePreferences: returns default preferences when given null, undefined, 
 test('parsePreferences: preserves valid complete preferences', () => {
   const input: LibrisPreferences = {
     themeMode: 'light',
-    colorPalette: 'sage_garden',
+    colorPalette: 'emerald',
     fontFamily: 'sans',
     fontScale: 1.15,
     lineSpacing: 'relaxed',
@@ -105,7 +105,7 @@ test('i18n completeness: ensures 100% key parity across EN, TR, and DE dictionar
   }
 });
 
-test('ten themes x two appearance modes: all 20 combinations survive parsePreferences and resolveEffectiveTheme', () => {
+test('nine themes x two appearance modes: all 18 combinations survive parsePreferences and resolveEffectiveTheme', () => {
   const modes = ['light', 'dark'] as const;
   let combinations = 0;
   for (const palette of THEME_IDS) {
@@ -117,23 +117,23 @@ test('ten themes x two appearance modes: all 20 combinations survive parsePrefer
       combinations++;
     }
   }
-  assert.equal(combinations, 20);
+  assert.equal(combinations, 18);
 });
 
 test('parsePreferences: palettes saved by earlier releases migrate to the closest current theme', () => {
-  assert.equal(parsePreferences({ colorPalette: 'ocean_blue' }).colorPalette, 'ocean_mist');
-  assert.equal(parsePreferences({ colorPalette: 'lavender' }).colorPalette, 'lavender_dream');
-  assert.equal(parsePreferences({ colorPalette: 'sage' }).colorPalette, 'sage_garden');
-  assert.equal(parsePreferences({ colorPalette: 'peach' }).colorPalette, 'peach_blossom');
-  assert.equal(parsePreferences({ colorPalette: 'rose' }).colorPalette, 'rose_quartz');
-  assert.equal(parsePreferences({ colorPalette: 'powder_blue' }).colorPalette, 'ocean_mist');
-  assert.equal(parsePreferences({ colorPalette: 'amber' }).colorPalette, 'honey_gold');
+  assert.equal(parsePreferences({ colorPalette: 'ocean_blue' }).colorPalette, 'cobalt_blue');
+  assert.equal(parsePreferences({ colorPalette: 'lavender' }).colorPalette, 'violet');
+  assert.equal(parsePreferences({ colorPalette: 'sage' }).colorPalette, 'emerald');
+  assert.equal(parsePreferences({ colorPalette: 'peach' }).colorPalette, 'tangerine');
+  assert.equal(parsePreferences({ colorPalette: 'rose' }).colorPalette, 'fuchsia');
+  assert.equal(parsePreferences({ colorPalette: 'powder_blue' }).colorPalette, 'lagoon_teal');
+  assert.equal(parsePreferences({ colorPalette: 'amber' }).colorPalette, 'amber_gold');
   // Retired near-duplicate themes of the eight-theme set.
-  assert.equal(parsePreferences({ colorPalette: 'vanilla_cream' }).colorPalette, 'honey_gold');
-  assert.equal(parsePreferences({ colorPalette: 'arctic_sky' }).colorPalette, 'ocean_mist');
+  assert.equal(parsePreferences({ colorPalette: 'vanilla_cream' }).colorPalette, 'amber_gold');
+  assert.equal(parsePreferences({ colorPalette: 'arctic_sky' }).colorPalette, 'lagoon_teal');
   // Other saved fields are untouched by the migration.
   const migrated = parsePreferences({ colorPalette: 'forest_green', themeMode: 'light', language: 'tr' });
-  assert.deepEqual([migrated.colorPalette, migrated.themeMode, migrated.language], ['mint_breeze', 'light', 'tr']);
+  assert.deepEqual([migrated.colorPalette, migrated.themeMode, migrated.language], ['emerald', 'light', 'tr']);
 });
 
 test('first visit follows the system appearance (matches the pre-paint init script, so no flash)', () => {

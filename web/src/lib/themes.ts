@@ -1,43 +1,52 @@
 /**
- * The ten Libris colour themes, one per hue family so no two look alike. Each has a light and a
- * dark variant; the CSS tokens for all twenty live in `src/app/themes.css`. This module holds what the JS side needs: the ids,
+ * The nine Libris colour themes: eight hues spread evenly around the colour wheel plus a neutral, so no two look alike. Each has a light and a
+ * dark variant; the CSS tokens for all eighteen live in `src/app/themes.css`. This module holds what the JS side needs: the ids,
  * the picker swatches, and the migration of palette ids saved by earlier versions.
  */
 
 export const THEME_IDS = [
-  'cherry_red',
-  'peach_blossom',
-  'honey_gold',
-  'sage_garden',
-  'mint_breeze',
-  'ocean_mist',
-  'indigo_dusk',
-  'lavender_dream',
-  'rose_quartz',
-  'graphite_slate',
+  'ruby_red',
+  'tangerine',
+  'amber_gold',
+  'emerald',
+  'lagoon_teal',
+  'cobalt_blue',
+  'violet',
+  'fuchsia',
+  'graphite',
 ] as const;
 
 export type ThemeId = (typeof THEME_IDS)[number];
 
-export const DEFAULT_THEME: ThemeId = 'ocean_mist';
+export const DEFAULT_THEME: ThemeId = 'lagoon_teal';
 
 /** Palette ids stored by earlier releases, mapped to the closest current theme. */
 export const LEGACY_THEME_MAP: Record<string, ThemeId> = {
-  // Earlier releases' palettes.
-  ocean_blue: 'ocean_mist',
-  powder_blue: 'ocean_mist',
-  forest_green: 'mint_breeze',
-  turquoise: 'mint_breeze',
-  sage: 'sage_garden',
-  lavender: 'lavender_dream',
-  editorial: 'lavender_dream',
-  terracotta: 'peach_blossom',
-  peach: 'peach_blossom',
-  amber: 'honey_gold',
-  rose: 'rose_quartz',
-  // Retired from the eight-theme set because they were near-duplicates of a sibling.
-  vanilla_cream: 'honey_gold',
-  arctic_sky: 'ocean_mist',
+  // The previous ten themes (muted pastels, several too close to each other).
+  cherry_red: 'ruby_red',
+  peach_blossom: 'tangerine',
+  honey_gold: 'amber_gold',
+  sage_garden: 'emerald',
+  mint_breeze: 'emerald',
+  ocean_mist: 'lagoon_teal',
+  indigo_dusk: 'cobalt_blue',
+  lavender_dream: 'violet',
+  rose_quartz: 'fuchsia',
+  graphite_slate: 'graphite',
+  // Older releases' palettes.
+  ocean_blue: 'cobalt_blue',
+  powder_blue: 'lagoon_teal',
+  forest_green: 'emerald',
+  turquoise: 'lagoon_teal',
+  sage: 'emerald',
+  lavender: 'violet',
+  editorial: 'violet',
+  terracotta: 'tangerine',
+  peach: 'tangerine',
+  amber: 'amber_gold',
+  rose: 'fuchsia',
+  vanilla_cream: 'amber_gold',
+  arctic_sky: 'lagoon_teal',
 };
 
 export function isThemeId(value: unknown): value is ThemeId {
@@ -63,44 +72,40 @@ export interface ThemeSwatch {
 
 /** Must stay in sync with the matching blocks in themes.css (checked by a unit test). */
 export const THEME_SWATCHES: Record<ThemeId, { light: ThemeSwatch; dark: ThemeSwatch }> = {
-  cherry_red: {
-    light: { bg: '#fef7f7', surface: '#ffffff', primary: '#c43e45', accent: '#f28b66' },
-    dark: { bg: '#170c0c', surface: '#231515', primary: '#eb7675', accent: '#feb79e' },
+  ruby_red: {
+    light: { bg: '#fff8f8', surface: '#ffffff', primary: '#d92641', accent: '#fe8d6a' },
+    dark: { bg: '#140d0d', surface: '#201717', primary: '#fe626c', accent: '#ffb7a0' },
   },
-  peach_blossom: {
-    light: { bg: '#fef7f4', surface: '#ffffff', primary: '#b05315', accent: '#dd9a5d' },
-    dark: { bg: '#160d08', surface: '#221610', primary: '#da865a', accent: '#f3bf92' },
+  tangerine: {
+    light: { bg: '#fef9f6', surface: '#ffffff', primary: '#b45700', accent: '#ea9f3b' },
+    dark: { bg: '#140e0b', surface: '#1f1813', primary: '#f27700', accent: '#fabd75' },
   },
-  honey_gold: {
-    light: { bg: '#fdf9f1', surface: '#ffffff', primary: '#8e6704', accent: '#d59f5e' },
-    dark: { bg: '#140f06', surface: '#1f180d', primary: '#c19746', accent: '#ecc293' },
+  amber_gold: {
+    light: { bg: '#fcfaf5', surface: '#ffffff', primary: '#8d6d01', accent: '#bcb64c' },
+    dark: { bg: '#120f09', surface: '#1c1912', primary: '#c39806', accent: '#d3cf7f' },
   },
-  sage_garden: {
-    light: { bg: '#f8faf3', surface: '#ffffff', primary: '#68751f', accent: '#92b880' },
-    dark: { bg: '#0f1008', surface: '#191b11', primary: '#99a762', accent: '#b8d5aa' },
+  emerald: {
+    light: { bg: '#f7fcf8', surface: '#ffffff', primary: '#04833b', accent: '#56c9a2' },
+    dark: { bg: '#0c110d', surface: '#151b16', primary: '#43b966', accent: '#89dfbf' },
   },
-  mint_breeze: {
-    light: { bg: '#f3fbf9', surface: '#ffffff', primary: '#057c67', accent: '#61bdb7' },
-    dark: { bg: '#08120f', surface: '#101c19', primary: '#57b29b', accent: '#98d9d4' },
+  lagoon_teal: {
+    light: { bg: '#f5fcfd', surface: '#ffffff', primary: '#077d8c', accent: '#68bde2' },
+    dark: { bg: '#091112', surface: '#121b1d', primary: '#09b2c7', accent: '#94d5f3' },
   },
-  ocean_mist: {
-    light: { bg: '#f4fafe', surface: '#ffffff', primary: '#00769f', accent: '#59bbd0' },
-    dark: { bg: '#071116', surface: '#0e1b22', primary: '#55a9d3', accent: '#93d7e7' },
+  cobalt_blue: {
+    light: { bg: '#f8fafe', surface: '#ffffff', primary: '#0270da', accent: '#98abff' },
+    dark: { bg: '#0c1015', surface: '#151a20', primary: '#54a0fe', accent: '#b9c8fe' },
   },
-  indigo_dusk: {
-    light: { bg: '#f7f9fe', surface: '#ffffff', primary: '#466ac7', accent: '#9ca2f5' },
-    dark: { bg: '#0b0f19', surface: '#141926', primary: '#799bee', accent: '#c0c5ff' },
+  violet: {
+    light: { bg: '#faf9ff', surface: '#ffffff', primary: '#8354de', accent: '#d293f4' },
+    dark: { bg: '#100e14', surface: '#1a1820', primary: '#a884ff', accent: '#e4b5ff' },
   },
-  lavender_dream: {
-    light: { bg: '#fbf7ff', surface: '#ffffff', primary: '#8959aa', accent: '#cf93cc' },
-    dark: { bg: '#120d17', surface: '#1d1623', primary: '#b38bd2', accent: '#e7b9e5' },
+  fuchsia: {
+    light: { bg: '#fef8fc', surface: '#ffffff', primary: '#c1319d', accent: '#fe83b1' },
+    dark: { bg: '#130d11', surface: '#1e171c', primary: '#ee5ec7', accent: '#ffb1ca' },
   },
-  rose_quartz: {
-    light: { bg: '#fef7fa', surface: '#ffffff', primary: '#ae4b7c', accent: '#e78c9d' },
-    dark: { bg: '#160c10', surface: '#22151a', primary: '#d67ea6', accent: '#fbb4c0' },
-  },
-  graphite_slate: {
-    light: { bg: '#f7f9fd', surface: '#ffffff', primary: '#646e7c', accent: '#a3acb8' },
-    dark: { bg: '#0d1014', surface: '#161a1f', primary: '#969fac', accent: '#c4cbd4' },
+  graphite: {
+    light: { bg: '#f8fafe', surface: '#ffffff', primary: '#6b727c', accent: '#afb0ba' },
+    dark: { bg: '#0a1018', surface: '#131a25', primary: '#989faa', accent: '#c9cad2' },
   },
 };
