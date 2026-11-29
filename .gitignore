@@ -47,7 +47,6 @@ Thumbs.db
 
 # Local logs, caches and scratch output
 *.log
-tmpclaude*
 checks.json
 ci_logs.txt
 ruff.zip

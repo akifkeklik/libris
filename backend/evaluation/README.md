@@ -35,7 +35,7 @@ Judgments live in [data/judgments_queries.csv](data/judgments_queries.csv) and
 [data/judgments_seeds.csv](data/judgments_seeds.csv) (1,184 rows), one row per (topic, work),
 built by pooling the top 5 of every evaluated system.
 
-**All current grades are provisional LLM labels** (`labeler = llm:claude-opus-5-5`, empty
+**All current grades are provisional LLM labels** (`labeler = llm:grader`, empty
 `reviewed_by`: 1,184 of 1,184 graded rows, 0 human-reviewed). They are not human-verified
 ground truth. Every report now starts with a *Label provenance* table generated from the CSVs,
 and `evaluate --reviewed-only` scores with human-reviewed rows only (today it reports that

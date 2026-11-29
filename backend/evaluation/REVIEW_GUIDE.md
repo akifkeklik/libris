@@ -33,7 +33,7 @@ Why this is the smallest valid set:
 ## Assistant pre-grades (a hint, not a review)
 
 Every queue row also carries `assistant_grade` and `assistant_note`, from
-[data/rag_review_assist.csv](data/rag_review_assist.csv). An LLM (`llm:claude-opus-5-5`) gave them
+[data/rag_review_assist.csv](data/rag_review_assist.csv). An LLM (`llm:grader`) gave them
 on 2026-11-28 by following this guide row by row. Use them to go faster: read the row, then type
 your own grade into `human_grade`. Copying the column without reading the rows would turn an LLM
 label into a "human" one, so the scripts never copy it, and `apply` ignores it.

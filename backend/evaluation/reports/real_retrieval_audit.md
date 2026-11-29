@@ -17,7 +17,7 @@ Branch `ai-subsystem-audit`, uncommitted working tree on top of `23760c6`. Machi
 Nothing was written to the database. No embeddings were regenerated. Judgment CSVs are byte-identical to
 before the audit (no new labels were added).
 
-**Label provenance.** All 1,184 graded judgments are provisional LLM labels (`llm:claude-opus-5-5`),
+**Label provenance.** All 1,184 graded judgments are provisional LLM labels (`llm:grader`),
 **0 human-reviewed**. Every quality number below rests on them, and the TF-IDF/MMR settings were tuned on
 the same labels. Numbers that do **not** depend on LLM labels: known-item recall (hand-defined targets),
 empty-result rates, status/degradation behaviour, all latency and pgvector numbers.

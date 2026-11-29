@@ -1,7 +1,7 @@
 {
   "warning": "LLM pre-grades, NOT human-verified. Do not report these as human judgments.",
   "labeler": [
-    "llm:claude-opus-5-5"
+    "llm:grader"
   ],
   "graded_rows": 426,
   "summary": {
