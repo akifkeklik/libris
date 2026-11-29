@@ -37,7 +37,7 @@ Use cases depend only on ports, never on Supabase or Gemini directly, so the who
 - **Grounded answers.** Ask AI retrieves the five closest books with pgvector and turns limits like "under 300 pages" into hard filters. If the answer cites a book outside that set, it falls back to plain catalogue results instead of making things up.
 - **No filler cards.** When the AI budget runs out, a note waits for a real question instead of getting a placeholder, and saving never fails because of the model.
 - **Isolation in the database.** Every reader table uses row-level security, checked by SQL tests that act as two different readers. The reminder worker's role can't read notes or cards.
-- **A "flaky" test that was a real bug.** Two simultaneous chats on a threaded server could corrupt a shared data frame. [The story and the fix](docs/engineering/PHASE_4_REPORT.md).
+- **A "flaky" test that was a real bug.** Two simultaneous chats on a threaded server could corrupt a shared data frame. [The story and the fix](docs/shared-catalog-race.md).
 
 ## Run locally
 
