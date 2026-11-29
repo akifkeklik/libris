@@ -12025,7 +12025,7 @@
    "unreviewed_rows": 478,
    "ungraded_rows": 0,
    "by_labeler": {
-    "llm:claude-opus-5-5": 478
+    "llm:grader": 478
    },
    "topics_with_reviewed_judgments": 0
   },
@@ -12035,7 +12035,7 @@
    "unreviewed_rows": 706,
    "ungraded_rows": 0,
    "by_labeler": {
-    "llm:claude-opus-5-5": 706
+    "llm:grader": 706
    },
    "topics_with_reviewed_judgments": 0
   }

@@ -6,8 +6,8 @@ Catalog snapshot: backend/data/books.csv (6446 ISBNs, 6427 works). Judgments: ev
 
 | judgments | graded | human-reviewed | unreviewed | labelers |
 |---|---|---|---|---|
-| queries | 478 | 0 | 478 | llm:claude-opus-5-5: 478 |
-| seeds | 706 | 0 | 706 | llm:claude-opus-5-5: 706 |
+| queries | 478 | 0 | 478 | llm:grader: 478 |
+| seeds | 706 | 0 | 706 | llm:grader: 706 |
 
 NOT independently validated: these labels are provisional (unreviewed LLM grades), and the shipped TF-IDF/MMR settings were chosen by comparing systems on these same labels and topics. Treat differences as directional evidence, not as measured improvements. The split=heldout breakdown is reserved for future tuning; it was not held out from the tuning done so far.
 
