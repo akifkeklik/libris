@@ -1589,7 +1589,10 @@ def main():
         # ----------------------------------------------------------------------
         # STEP 23: SAVE EVIDENCE ARTIFACT
         # ----------------------------------------------------------------------
-        evidence_path = Path(r"C:\Users\akifk\.gemini\antigravity-ide\brain\2101ee43-5c3d-40b9-bc4d-b44924f1eb7d\rehearsal_03_evidence.json")
+        evidence_path = Path(os.environ.get(
+            "REHEARSAL_EVIDENCE_PATH",
+            os.path.join(tempfile.gettempdir(), "rehearsal_03_evidence.json"),
+        ))
         evidence_data = {
             "title": "Migration 03 Real PostgreSQL Rehearsal Evidence",
             "pg_version": pg_version,
