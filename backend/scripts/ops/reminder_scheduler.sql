@@ -1,7 +1,7 @@
 -- Hourly trigger for the "Review Reminders" workflow, from Supabase (free: pg_cron + pg_net).
 -- NOT a numbered migration: it needs a token and is applied once, by hand, by the owner.
 --
--- Why: GitHub's own schedule ran this hourly job 4 times in about 31 hours (PHASE_3_REPORT.md).
+-- Why: GitHub's own schedule ran this hourly job 4 times in about 31 hours (docs/deployment.md).
 -- Why not a backend endpoint: no public trigger to protect, and Render is not woken every hour.
 --
 -- Before: create a fine-grained GitHub token for this repository only, permission "Actions: write",

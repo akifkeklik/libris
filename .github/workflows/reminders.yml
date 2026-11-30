@@ -6,7 +6,7 @@
 # Until the secrets below are set, the script exits 0 with a notice ("not configured").
 #
 # Repository secrets (Settings → Secrets and variables → Actions):
-#   REMINDER_DB_URL  postgres URL for the reminder_worker role (see docs/engineering/PHASE_3_REPORT.md)
+#   REMINDER_DB_URL  postgres URL for the reminder_worker role (see docs/deployment.md)
 #   RESEND_API_KEY   Resend API key
 #   REMINDER_FROM    e.g. "Libris <reminders@your-domain>" (domain verified in Resend)
 #   APP_URL          public web address, e.g. https://libris.example

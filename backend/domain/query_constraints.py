@@ -2,7 +2,7 @@
 Structural constraints in a free-text book query: page count and publication year.
 
 Embeddings capture what a query is about, not numeric limits: "A Stephen King book under 300
-pages" scored nDCG@5 0.022 on the live evaluation (docs/engineering/AI_LIVE_EVALUATION_REPORT.md,
+pages" scored nDCG@5 0.022 on the live evaluation (docs/rag-evaluation.md,
 multi_constraint). The limits are read here and applied as hard filters on catalog metadata.
 
 Only explicit numbers are read ("under 300 pages", "2000'den sonra", "nach 2000"). Vague words

@@ -14,7 +14,7 @@
 --   reminder_candidates(now)      SECURITY DEFINER for the worker only: readers whose local hour
 --                         has come, not quiet today, not yet sent today, with due items.
 -- Role
---   reminder_worker       NOLOGIN here; the operator gives it a password (see the Faz 3 report).
+--   reminder_worker       NOLOGIN here; the operator gives it a password (see docs/deployment.md).
 --                         It can execute reminder_candidates and write reminder_sends, nothing else.
 -- Idempotent: safe to run more than once. Depends on 10 (note_reviews) and 13 (review_items).
 -- =============================================================================
